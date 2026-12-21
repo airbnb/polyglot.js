@@ -143,8 +143,15 @@ function pluralTypeIndex(pluralRules, pluralType, count) {
 
 function createMemoizedPluralTypeNameSelector() {
   var localePluralTypeStorage = {};
+  var lastLanguageMapping;
 
   return function (pluralRules, locale) {
+    // Two instances can use the same plural types but assign them to different locales.
+    if (lastLanguageMapping !== pluralRules.pluralTypeToLanguages) {
+      lastLanguageMapping = pluralRules.pluralTypeToLanguages;
+      localePluralTypeStorage = {};
+    }
+
     var pluralType = localePluralTypeStorage[locale];
 
     if (pluralType && !pluralRules.pluralTypes[pluralType]) {
