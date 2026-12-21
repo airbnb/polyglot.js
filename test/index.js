@@ -697,6 +697,26 @@ describe('custom pluralRules', function () {
     expect(polyglot.t('test_phrase', 2)).to.equal('2 form one');
   });
 
+  it('keeps the same locale independent across different language mappings', function () {
+    var first = new Polyglot({
+      phrases: testPhrases,
+      locale: 'x1',
+      pluralRules: customPluralRules
+    });
+    var second = new Polyglot({
+      phrases: testPhrases,
+      locale: 'x1',
+      pluralRules: {
+        pluralTypes: customPluralRules.pluralTypes,
+        pluralTypeToLanguages: { frenchLike: ['x1'] }
+      }
+    });
+
+    expect(first.t('test_phrase', 0)).to.equal('0 form one');
+    expect(second.t('test_phrase', 0)).to.equal('0 form zero');
+    expect(first.t('test_phrase', 0)).to.equal('0 form one');
+  });
+
   it('memoizes plural type language correctly and selects the correct locale after several calls', function () {
     var polyglot = new Polyglot({
       phrases: {
